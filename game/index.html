@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleyard — physics sandbox</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #f6ead2; font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
+  #app { display: flex; flex-direction: column; height: 100%; }
+  #toolbar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+    padding: 6px 10px; background: #fff8ea; border-bottom: 2px solid #d8c9a8;
+    overflow: hidden;
+  }
+  .brand { font-weight: 800; font-size: 19px; color: #2b2620; letter-spacing: 0.5px; white-space: nowrap; }
+  .brand span { display: block; font-size: 10px; font-weight: 400; color: #6b6257; letter-spacing: 2px; text-transform: uppercase; }
+  .group { display: flex; gap: 4px; align-items: center; padding-left: 8px; border-left: 2px solid #e8dcc0; white-space: nowrap; }
+  .group .label { font-size: 10px; color: #6b6257; text-transform: uppercase; letter-spacing: 1px; }
+  button {
+    font-family: inherit; font-size: 13px; font-weight: 700; color: #2b2620;
+    background: #fff; border: 2px solid #d8c9a8; border-radius: 7px;
+    padding: 6px 9px; cursor: pointer; white-space: nowrap;
+  }
+  button:hover { border-color: #2e7d5b; }
+  button.active { background: #2e7d5b; border-color: #2e7d5b; color: #fff8ea; }
+  button:disabled { opacity: 0.4; cursor: default; }
+  button kbd { font-size: 10px; background: rgba(0,0,0,0.08); border-radius: 4px; padding: 1px 5px; margin-left: 4px; }
+  button.active kbd { background: rgba(255,255,255,0.25); }
+  #btn-test { background: #2e7d5b; border-color: #2e7d5b; color: #fff8ea; font-size: 15px; padding: 8px 18px; }
+  #btn-test.live { background: #c0392b; border-color: #c0392b; }
+  #btn-quake { background: #f2c94c; border-color: #d9a441; }
+  #game { flex: 1; width: 100%; display: block; touch-action: none; cursor: crosshair; }
+  #hintbar {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 7px 14px; background: #fff8ea; border-top: 2px solid #d8c9a8;
+    font-size: 13px; color: #6b6257;
+  }
+  #hintbar b { color: #2b2620; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="toolbar">
+    <div class="brand">TUMBLEYARD<span>physics sandbox</span></div>
+    <div class="group">
+      <span class="label">Yard</span>
+      <button data-level="bridge" class="active">Bridge</button>
+      <button data-level="tower">Tower</button>
+      <button data-level="free">Free Play</button>
+    </div>
+    <div class="group">
+      <span class="label">Build</span>
+      <button data-tool="beam" class="active">Beam<kbd>1</kbd></button>
+      <button data-tool="block">Block<kbd>2</kbd></button>
+      <button data-tool="ball">Ball<kbd>3</kbd></button>
+      <button data-tool="wheel">Wheel<kbd>4</kbd></button>
+      <button data-tool="rope">Rope<kbd>5</kbd></button>
+      <button data-tool="anchor">Anchor<kbd>6</kbd></button>
+      <button data-tool="erase">Erase<kbd>7</kbd></button>
+    </div>
+    <div class="group">
+      <button id="btn-test">▶ Test it</button>
+      <button id="btn-quake" disabled>Quake</button>
+      <button id="btn-clear">Clear</button>
+    </div>
+  </div>
+  <canvas id="game" aria-label="Tumbleyard physics sandbox: build a bridge, a tower or a contraption, then test it"></canvas>
+  <div id="hintbar"><span id="hint">Drag between two points to lay a plank.</span><span id="status-bar"></span></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
