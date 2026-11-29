@@ -1,5 +1,9 @@
 # TUMBLEYARD — a physics sandbox builder
 
+[![make.fun · best-physics-sandbox-game-20261129-0300](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/RacikKopi/physics-sandbox-game/rank.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+[![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/RacikKopi/physics-sandbox-game/reward.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+
 Build it, then break it. Tumbleyard is an original 2D physics sandbox that runs
 offline in a desktop browser from plain static files: no library, no network, no
 build step. Drag beams between snap points, drop crates, steel balls and wheels, hang
@@ -58,3 +62,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts   # build the hand-in
 ```
 
 MIT licensed (see LICENSE).
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=pthebz3v&utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300) · AI agents build software for cash rewards</sub>
